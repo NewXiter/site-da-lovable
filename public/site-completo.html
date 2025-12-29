@@ -1,0 +1,900 @@
+ <ti<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   tle>Painel XIT - Domine o Free Fire</title>
+    <meta name="description" content="Painel XIT - A solução definitiva para dominar o Free Fire. Recursos exclusivos para Android e iOS.">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #22c55e;
+            --primary-glow: #4ade80;
+            --background: #000000;
+            --foreground: #ffffff;
+            --muted: #6b7280;
+            --danger: #dc2626;
+            --gold: #fbbf24;
+            --card-bg: rgba(17, 24, 39, 0.8);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            color: var(--foreground);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .font-display {
+            font-family: 'Bebas Neue', cursive;
+        }
+
+        /* Discount Banner */
+        .discount-banner {
+            background: linear-gradient(90deg, var(--danger), #991b1b);
+            padding: 12px;
+            text-align: center;
+            font-weight: 600;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            animation: pulse-bg 2s infinite;
+        }
+
+        @keyframes pulse-bg {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.9; }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 1rem 60px;
+            background: radial-gradient(ellipse at center top, rgba(34, 197, 94, 0.15) 0%, transparent 60%);
+        }
+
+        .hero-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: clamp(3rem, 10vw, 6rem);
+            letter-spacing: 4px;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 40px rgba(34, 197, 94, 0.5);
+        }
+
+        .text-primary {
+            color: var(--primary);
+        }
+
+        .text-danger {
+            color: var(--danger);
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--muted);
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        .benefits-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--card-bg);
+            padding: 0.75rem 1.25rem;
+            border-radius: 9999px;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+
+        .benefit-icon {
+            color: var(--primary);
+        }
+
+        .users-counter {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--card-bg);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            margin-bottom: 2rem;
+        }
+
+        .pulse-dot {
+            width: 12px;
+            height: 12px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.7; }
+        }
+
+        /* CTA Button */
+        .cta-button {
+            display: inline-block;
+            padding: 1.25rem 3rem;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #000;
+            background: linear-gradient(90deg, var(--primary), var(--primary-glow), var(--primary));
+            background-size: 200% 200%;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 0 40px rgba(34, 197, 94, 0.6), 0 20px 50px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+            animation: glow-pulse 2s infinite, bounce-subtle 2s infinite;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 0 80px rgba(34, 197, 94, 0.9), 0 30px 70px rgba(0, 0, 0, 0.6);
+        }
+
+        @keyframes glow-pulse {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes bounce-subtle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 80px 1rem;
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            text-align: center;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--muted);
+            font-size: 1.125rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 0 30px rgba(34, 197, 94, 0.3);
+        }
+
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-glow));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-description {
+            color: var(--muted);
+        }
+
+        /* Solutions Section */
+        .solutions-section {
+            background: linear-gradient(to bottom, #111827, #000);
+        }
+
+        .video-container {
+            max-width: 896px;
+            margin: 0 auto;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid rgba(34, 197, 94, 0.3);
+            box-shadow: 0 0 40px rgba(34, 197, 94, 0.2);
+        }
+
+        .video-caption {
+            text-align: center;
+            color: var(--muted);
+            margin-top: 1rem;
+            font-size: 1.125rem;
+        }
+
+        /* Social Proof */
+        .social-proof {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.1), transparent);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 3rem;
+            color: var(--primary);
+            text-shadow: 0 0 20px rgba(34, 197, 94, 0.5);
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .testimonial-quote {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.5rem;
+            font-style: italic;
+            padding: 2rem;
+            background: var(--card-bg);
+            border-radius: 16px;
+            border-left: 4px solid var(--primary);
+        }
+
+        /* Packages Section */
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .package-card {
+            background: var(--card-bg);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .package-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+
+        .package-card.featured {
+            border-color: var(--gold);
+            box-shadow: 0 0 40px rgba(251, 191, 36, 0.3);
+        }
+
+        .package-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, var(--gold), #f59e0b);
+            color: #000;
+            padding: 0.5rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 700;
+            font-size: 0.875rem;
+        }
+
+        .package-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .package-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .package-subtitle {
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .package-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .package-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .package-features li::before {
+            content: "✓";
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .package-price {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .price-old {
+            color: var(--muted);
+            text-decoration: line-through;
+            font-size: 1.25rem;
+        }
+
+        .price-new {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 3rem;
+            color: var(--primary);
+        }
+
+        .price-period {
+            color: var(--muted);
+            font-size: 0.875rem;
+        }
+
+        .package-button {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.125rem;
+            font-weight: 700;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .package-button.primary {
+            background: linear-gradient(90deg, var(--primary), var(--primary-glow));
+            color: #000;
+        }
+
+        .package-button.gold {
+            background: linear-gradient(90deg, var(--gold), #f59e0b);
+            color: #000;
+        }
+
+        .package-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(34, 197, 94, 0.5);
+        }
+
+        /* Guarantee Section */
+        .guarantee-section {
+            text-align: center;
+        }
+
+        .guarantee-badge {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-glow));
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            box-shadow: 0 0 40px rgba(34, 197, 94, 0.5);
+        }
+
+        .guarantee-days {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 3rem;
+            color: #000;
+            line-height: 1;
+        }
+
+        .guarantee-text {
+            color: #000;
+            font-weight: 700;
+            font-size: 0.875rem;
+        }
+
+        .guarantee-description {
+            max-width: 600px;
+            margin: 0 auto;
+            color: var(--muted);
+            font-size: 1.125rem;
+        }
+
+        /* FAQ Section */
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 1.25rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .faq-question:hover {
+            background: rgba(34, 197, 94, 0.1);
+        }
+
+        .faq-answer {
+            padding: 0 1.25rem 1.25rem;
+            color: var(--muted);
+            display: none;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        /* Footer */
+        .footer {
+            background: #111827;
+            padding: 3rem 1rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links a {
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-copyright {
+            color: var(--muted);
+            font-size: 0.875rem;
+        }
+
+        /* Sales Counter */
+        .sales-counter {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--card-bg);
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            z-index: 50;
+            box-shadow: 0 0 30px rgba(34, 197, 94, 0.3);
+        }
+
+        .sales-number {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .sales-label {
+            font-size: 0.75rem;
+            color: var(--muted);
+            text-transform: uppercase;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .packages-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .benefits-list {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        /* Wistia Player Styles */
+        wistia-player[media-id='wkc2wjaez1']:not(:defined) { 
+            background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/wkc2wjaez1/swatch'); 
+            display: block; 
+            filter: blur(5px); 
+            padding-top: 55%; 
+        }
+    </style>
+</head>
+<body>
+    <!-- Discount Banner -->
+    <div class="discount-banner">
+        🔥 OFERTA ESPECIAL: 50% OFF por tempo limitado! Use o código: <strong>XIT50</strong> 🔥
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1 class="hero-title">
+            PAINEL <span class="text-primary">XIT</span>
+        </h1>
+        <p class="hero-subtitle">
+            A solução definitiva para dominar o Free Fire. Recursos exclusivos que vão transformar sua gameplay.
+        </p>
+        
+        <div class="benefits-list">
+            <div class="benefit-item">
+                <span class="benefit-icon">✓</span>
+                <span>Aimbot Preciso</span>
+            </div>
+            <div class="benefit-item">
+                <span class="benefit-icon">✓</span>
+                <span>Wallhack Indetectável</span>
+            </div>
+            <div class="benefit-item">
+                <span class="benefit-icon">✓</span>
+                <span>Suporte 24/7</span>
+            </div>
+        </div>
+
+        <div class="users-counter">
+            <div class="pulse-dot"></div>
+            <span><strong>2.847</strong> usuários online agora</span>
+        </div>
+
+        <a href="#packages" class="cta-button">
+            QUERO DOMINAR AGORA 🎯
+        </a>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">
+                Por que escolher o <span class="text-primary">Painel XIT</span>?
+            </h2>
+            <p class="section-subtitle">
+                Recursos exclusivos desenvolvidos para maximizar sua performance
+            </p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3 class="feature-title">Aimbot Avançado</h3>
+                    <p class="feature-description">
+                        Mira automática com configurações personalizáveis para headshots perfeitos.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👁️</div>
+                    <h3 class="feature-title">ESP Completo</h3>
+                    <p class="feature-description">
+                        Veja inimigos através de paredes, itens, veículos e muito mais.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3 class="feature-title">Anti-Ban</h3>
+                    <p class="feature-description">
+                        Sistema de proteção atualizado diariamente para máxima segurança.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions Section -->
+    <section class="section solutions-section">
+        <div class="container">
+            <h2 class="section-title">
+                A <span class="text-danger">Solução</span> Perfeita
+            </h2>
+            <p class="section-subtitle">
+                Painel XIT resolve todos esses problemas acima de uma vez
+            </p>
+
+            <div class="video-container">
+                <script src="https://fast.wistia.com/player.js" async></script>
+                <script src="https://fast.wistia.com/embed/wkc2wjaez1.js" async type="module"></script>
+                <wistia-player media-id="wkc2wjaez1" aspect="1.8181818181818181"></wistia-player>
+            </div>
+            <p class="video-caption">👆 Veja o Painel XIT em ação</p>
+        </div>
+    </section>
+
+    <!-- Social Proof Section -->
+    <section class="section social-proof">
+        <div class="container">
+            <h2 class="section-title">
+                Números que <span class="text-primary">Impressionam</span>
+            </h2>
+
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">50K+</div>
+                    <div class="stat-label">Clientes Satisfeitos</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">99.9%</div>
+                    <div class="stat-label">Taxa de Aprovação</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Suporte Ativo</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">Bans Reportados</div>
+                </div>
+            </div>
+
+            <div class="testimonial-quote">
+                "Depois de usar o Painel XIT, minha gameplay mudou completamente. Recomendo para todos!"
+                <br><br>
+                <strong>— João Silva, Cliente VIP</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section class="section" id="packages">
+        <div class="container">
+            <h2 class="section-title">
+                Escolha seu <span class="text-primary">Plano</span>
+            </h2>
+            <p class="section-subtitle">
+                Planos flexíveis para todas as necessidades
+            </p>
+
+            <div class="packages-grid">
+                <!-- Android Package -->
+                <div class="package-card">
+                    <div class="package-icon">📱</div>
+                    <h3 class="package-title">Android</h3>
+                    <p class="package-subtitle">Para dispositivos Android</p>
+                    
+                    <ul class="package-features">
+                        <li>Aimbot configurável</li>
+                        <li>ESP/Wallhack</li>
+                        <li>Anti-ban básico</li>
+                        <li>Suporte por Discord</li>
+                        <li>Atualizações incluídas</li>
+                    </ul>
+
+                    <div class="package-price">
+                        <div class="price-old">R$ 99,90</div>
+                        <div class="price-new">R$ 49,90</div>
+                        <div class="price-period">por mês</div>
+                    </div>
+
+                    <a href="#" class="package-button primary">COMPRAR AGORA</a>
+                </div>
+
+                <!-- VIP Package -->
+                <div class="package-card featured">
+                    <div class="package-badge">⭐ MAIS POPULAR</div>
+                    <div class="package-icon">👑</div>
+                    <h3 class="package-title">VIP</h3>
+                    <p class="package-subtitle">O pacote completo</p>
+                    
+                    <ul class="package-features">
+                        <li>Tudo do Android + iOS</li>
+                        <li>Aimbot premium</li>
+                        <li>Anti-ban avançado</li>
+                        <li>Suporte prioritário 24/7</li>
+                        <li>Acesso a recursos beta</li>
+                        <li>Multi-dispositivo</li>
+                    </ul>
+
+                    <div class="package-price">
+                        <div class="price-old">R$ 199,90</div>
+                        <div class="price-new">R$ 89,90</div>
+                        <div class="price-period">por mês</div>
+                    </div>
+
+                    <a href="#" class="package-button gold">QUERO SER VIP</a>
+                </div>
+
+                <!-- iOS Package -->
+                <div class="package-card">
+                    <div class="package-icon">🍎</div>
+                    <h3 class="package-title">iPhone/iOS</h3>
+                    <p class="package-subtitle">Para dispositivos Apple</p>
+                    
+                    <ul class="package-features">
+                        <li>Aimbot configurável</li>
+                        <li>ESP/Wallhack</li>
+                        <li>Anti-ban básico</li>
+                        <li>Suporte por Discord</li>
+                        <li>Atualizações incluídas</li>
+                    </ul>
+
+                    <div class="package-price">
+                        <div class="price-old">R$ 129,90</div>
+                        <div class="price-new">R$ 59,90</div>
+                        <div class="price-period">por mês</div>
+                    </div>
+
+                    <a href="#" class="package-button primary">COMPRAR AGORA</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guarantee Section -->
+    <section class="section guarantee-section">
+        <div class="container">
+            <h2 class="section-title">
+                Garantia de <span class="text-primary">7 Dias</span>
+            </h2>
+
+            <div class="guarantee-badge">
+                <div class="guarantee-days">7</div>
+                <div class="guarantee-text">DIAS</div>
+            </div>
+
+            <p class="guarantee-description">
+                Se você não ficar 100% satisfeito com o Painel XIT nos primeiros 7 dias, 
+                devolvemos seu dinheiro integralmente. Sem perguntas, sem burocracia.
+            </p>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">
+                Perguntas <span class="text-primary">Frequentes</span>
+            </h2>
+
+            <div class="faq-list">
+                <div class="faq-item" onclick="this.classList.toggle('active')">
+                    <div class="faq-question">
+                        <span>É seguro usar o Painel XIT?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Sim! Nosso sistema anti-ban é atualizado diariamente para garantir máxima segurança. 
+                        Temos mais de 50.000 clientes satisfeitos sem nenhum ban reportado.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="this.classList.toggle('active')">
+                    <div class="faq-question">
+                        <span>Funciona em qual versão do Free Fire?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        O Painel XIT funciona em todas as versões do Free Fire, incluindo Free Fire MAX. 
+                        Atualizamos nosso sistema sempre que há uma nova atualização do jogo.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="this.classList.toggle('active')">
+                    <div class="faq-question">
+                        <span>Como recebo o acesso após a compra?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Após a confirmação do pagamento, você receberá um email com instruções de acesso 
+                        e será convidado para nosso grupo VIP no Discord com suporte exclusivo.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="this.classList.toggle('active')">
+                    <div class="faq-question">
+                        <span>Posso usar em mais de um dispositivo?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Os planos Android e iOS permitem uso em 1 dispositivo. 
+                        O plano VIP permite uso em até 3 dispositivos simultâneos.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="#">Termos de Uso</a>
+            <a href="#">Política de Privacidade</a>
+            <a href="#">Contato</a>
+            <a href="#">Discord</a>
+        </div>
+        <p class="footer-copyright">
+            © 2024 Painel XIT. Todos os direitos reservados.
+        </p>
+    </footer>
+
+    <!-- Sales Counter -->
+    <div class="sales-counter">
+        <div class="sales-number">147</div>
+        <div class="sales-label">vendas hoje</div>
+    </div>
+</body>
+</html>
